@@ -163,6 +163,76 @@
       \verb https://doi.org/10.1007/978-3-8348-9722-0
       \endverb
     \endentry
+    \entry{EGA1}{article}{}
+      \name{author}{1}{}{%
+        {{hash=6e1e873f9a9e10eed2c0bea7d3c8c7a8}{%
+           family={Grothendieck},
+           familyi={G\bibinitperiod},
+           given={A.},
+           giveni={A\bibinitperiod}}}%
+      }
+      \strng{namehash}{6e1e873f9a9e10eed2c0bea7d3c8c7a8}
+      \strng{fullhash}{6e1e873f9a9e10eed2c0bea7d3c8c7a8}
+      \strng{bibnamehash}{6e1e873f9a9e10eed2c0bea7d3c8c7a8}
+      \strng{authorbibnamehash}{6e1e873f9a9e10eed2c0bea7d3c8c7a8}
+      \strng{authornamehash}{6e1e873f9a9e10eed2c0bea7d3c8c7a8}
+      \strng{authorfullhash}{6e1e873f9a9e10eed2c0bea7d3c8c7a8}
+      \field{extraname}{1}
+      \field{labelalpha}{EGAI}
+      \field{sortinit}{G}
+      \field{sortinithash}{32d67eca0634bf53703493fb1090a2e8}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{issn}{0073-8301,1618-1913}
+      \field{journaltitle}{Inst. Hautes Études Sci. Publ. Math.}
+      \field{number}{4}
+      \field{shorthand}{EGAI}
+      \field{title}{Éléments de géométrie algébrique. {I}. {L}e langage des schémas.}
+      \field{year}{1960}
+      \field{pages}{228}
+      \range{pages}{1}
+      \verb{urlraw}
+      \verb https://webusers.imj-prg.fr/~leila.schneps/grothendieckcircle/EGA/EGAI.pdf
+      \endverb
+      \verb{url}
+      \verb https://webusers.imj-prg.fr/~leila.schneps/grothendieckcircle/EGA/EGAI.pdf
+      \endverb
+    \endentry
+    \entry{EGA2}{article}{}
+      \name{author}{1}{}{%
+        {{hash=6e1e873f9a9e10eed2c0bea7d3c8c7a8}{%
+           family={Grothendieck},
+           familyi={G\bibinitperiod},
+           given={A.},
+           giveni={A\bibinitperiod}}}%
+      }
+      \strng{namehash}{6e1e873f9a9e10eed2c0bea7d3c8c7a8}
+      \strng{fullhash}{6e1e873f9a9e10eed2c0bea7d3c8c7a8}
+      \strng{bibnamehash}{6e1e873f9a9e10eed2c0bea7d3c8c7a8}
+      \strng{authorbibnamehash}{6e1e873f9a9e10eed2c0bea7d3c8c7a8}
+      \strng{authornamehash}{6e1e873f9a9e10eed2c0bea7d3c8c7a8}
+      \strng{authorfullhash}{6e1e873f9a9e10eed2c0bea7d3c8c7a8}
+      \field{extraname}{2}
+      \field{labelalpha}{EGAII}
+      \field{sortinit}{G}
+      \field{sortinithash}{32d67eca0634bf53703493fb1090a2e8}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{issn}{0073-8301,1618-1913}
+      \field{journaltitle}{Inst. Hautes Études Sci. Publ. Math.}
+      \field{number}{8}
+      \field{shorthand}{EGAII}
+      \field{title}{Éléments de géométrie algébrique. {II}. Étude globale élémentaire de quelques classes de morphismes.}
+      \field{year}{1961}
+      \field{pages}{222}
+      \range{pages}{1}
+      \verb{urlraw}
+      \verb https://webusers.imj-prg.fr/~leila.schneps/grothendieckcircle/EGA/EGAII.pdf
+      \endverb
+      \verb{url}
+      \verb https://webusers.imj-prg.fr/~leila.schneps/grothendieckcircle/EGA/EGAII.pdf
+      \endverb
+    \endentry
     \entry{wikiDistribution}{misc}{}
       \name{author}{1}{}{%
         {{hash=22ce87ecbf938f6bc5403e5938971e87}{%

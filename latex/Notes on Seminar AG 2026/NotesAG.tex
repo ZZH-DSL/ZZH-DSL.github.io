@@ -134,12 +134,14 @@
 
 \newcommand{\im}{\operatorname{im}}
 \newcommand{\id}{\operatorname{id}}
+\newcommand{\nil}{\operatorname{nil}}
 \newcommand{\coker}{\operatorname{coker}}
 \newcommand{\PSh}{\mathsf{PSh}}
 \newcommand{\Sh}{\mathsf{Sh}}
 \newcommand{\sh}{\operatorname{sh}}
 \newcommand{\Hom}{\operatorname{Hom}}
 \newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\Proj}{\operatorname{Proj}}
 \newcommand{\Spm}{\operatorname{Spm}}
 
 % ---------- 文档信息 ----------
@@ -2410,7 +2412,7 @@ It's easy to verify that, the category of affine schemes over $ k $, $ \mathsf{A
 equivalent to the opposite category of $ k $-algebras, $ \mathsf{Alg}_{k}^{\operatorname{op}}$, 
 according to \autoref{cor: duality between affine schemes and rings}. 
 
-
+\subsubsection{Points of Schemes}
 
 \begin{definition}
     Let $ X $ be a scheme. For any $ x \in X $, let $ (\mathscr{O}_{X,x},\mathfrak{m}_{X,x}) $ be the local ring at $ x $. 
@@ -2421,6 +2423,7 @@ according to \autoref{cor: duality between affine schemes and rings}.
 \end{definition}
 
 \begin{lemma}
+    \label{lemma: k-valued points}
     \cite[Exercise II.2.7]{hartsAG}
     Let $ K $ be any field. Let $ X $ be a scheme. Then there is a correspondence between morphisms 
     $ \Spec K \to X $ and pairs $ (x,\varphi) $ consisting of a point $ x \in X $ and a field homomorphism 
@@ -2447,8 +2450,9 @@ according to \autoref{cor: duality between affine schemes and rings}.
     If $ X $ is a topological space, and $ Z \subseteq X $ an irreducible closed subset of $ X $, 
     a \emph{generic point} for $ Z $ is a point $ \zeta \in Z $ such that $ Z = \overline{\{ \zeta \}} $. 
 
-    Given two points $ x,y $ of a topological space $ X $, we say that $ x $ is a \emph{specialization} 
-    of $ y $, and $ y $ is a \emph{generization} of $ x $, if $ x \in \overline{\{ y \}} $. 
+    Given two points $ x_{0},x_{1} $ of a topological space $ X $, we say that $ x_{0} $ is a \emph{specialization} 
+    of $ x_{1} $, and $ x_{1} $ is a \emph{generization} of $ x_{0} $, if $ x_{0} \in \overline{\{ x_{1} \}} $, 
+    written $ x_{1}\rightsquigarrow x_{0} $. 
 \end{definition}
 
 For example, if the nilradical $ \operatorname{nil}(A):= \{f \in A: f^{n} = 0 \text{ for some } n \in \mathbb{N}\}$ 
@@ -2456,7 +2460,41 @@ is a prime ideal, then by \autoref{lemma: Scheinnullstellensatz} $, [\operatorna
 since $ [\operatorname{nil}(A)] $ is equal to the radical ideal of the zero ideal $ (0) $. 
 In particular, if $ A $ is an integral domain, then $ [(0)] $ is a generic point for $ \Spec A $. 
 
+\begin{lemma}
+    \label{lemma: specialization preserved by continuous map} 
+    Specialization and generalization are preserved under a continuous map. 
+    More precisely, 
+    let $ f: X \to Y $ be a continuous map. 
+    Then  $ x_{1} \leadsto x_{0} $ in $ X $ implies $ f(x_{1}) \leadsto f(x_{0}) $ in $ Y $. 
+\end{lemma}
+
+\begin{proof}
+    Notice that for a continuous map $ f:X \to Y $ and a subset $ U \subseteq X $, 
+    we have $ f(\overline{U}) \subseteq \overline{f(U)} $. 
+    Hence $ x_{0} \in \overline{\{x_{1}\}} $ implies that $ f(x_{0}) \in f(\overline{\{x_{1}\}})\subseteq \overline{\{f(x_{1})\}} $. 
+\end{proof}
+
+% 未来这里介绍未来 specialization 主要的作用: in constructible sets and valuative criterion
+
+\begin{lemma}
+    \label{lemma: specialization of affine schemes}
+    \cite[Exercise 3.6.L]{vakilTheRisingSea}
+    If $ X = \Spec A$, then $ [\mathfrak{q}] $ is a specialization of $ [\mathfrak{p}] $ if and only if 
+    $ \mathfrak{p} \subseteq \mathfrak{q} $. Hence $ V(\mathfrak{p}) = \overline{[\mathfrak{p}]} $ 
+    and we can say that the Zariski closed subset associated with $ \mathfrak{p} $ is the specialization 
+    of $ [\mathfrak{p}] $. 
+\end{lemma}
+
+\begin{proof}
+    If $ [\mathfrak{p}] \rightsquigarrow [\mathfrak{q}] $, then $ [\mathfrak{q}] \in V(\mathfrak{p})  $ 
+    and $ \mathfrak{p} \subseteq \mathfrak{q} $, 
+    since $ V(\mathfrak{p}) $ is a closed subset containing $ [\mathfrak{p}] $. 
+    Conversely, if $ \mathfrak{p} \subseteq \mathfrak{q}  $, then $ \mathfrak{a} \subseteq \mathfrak{p} $ 
+    implies $ \mathfrak{a} \subseteq \mathfrak{q} $, hence $ [\mathfrak{p}] \rightsquigarrow [\mathfrak{q}] $. 
+\end{proof}
+
 \begin{proposition}
+    \label{prop: unique generic point}
     \cite[Exercise II.2.9]{hartsAG}
     If $ X $ is a scheme, then any irreducible closed subset of $ X $ has a unique generic point. 
 \end{proposition}
@@ -2482,24 +2520,132 @@ In particular, if $ A $ is an integral domain, then $ [(0)] $ is a generic point
 
 
 
+\begin{definition}
+    Let $ X $ be a scheme (over a base scheme $ S $). 
+    For each scheme $ T $ (over $ S $), we then denote by $ X(T) $ ($ X(T)_{S} $) the set $ \Hom_{\mathsf{Sch}(T,X)} $ ($ \Hom_{\mathsf{Sch}_{S}}(T,X) $ )
+    of morphisms $ T \to X $ (over $ S $), and the elements of this set are called 
+    \textbf{the points of values in} $ T $. 
+    Indeed, $ X(-) $ is a contravariant representable functor from 
+    the category of schemes $ \mathsf{Sch} $ ($ \mathsf{Sch}_{S} $) to $ \mathsf{Set} $. 
+
+    When $ T $ (resp. $ S $) in the above is an affine scheme of ring $ B $ (resp. $ A $ ),
+    we replace $ T $ (resp. $ S $) by $ B $ (resp. $ A $) in the above notation, 
+    and w then call the elements of $ X(B) $ the \textbf{points of $ X $ with values in the ring $ B $}, 
+    and the elements of $ X(B)_{A} $ are \textbf{points of the $ A $-scheme $ X $ with values in the $ A $-algebra $ B $}. 
+
+    Consider, in particular, the case where $ T $ is of the form 
+    $ \Spec A $, where $ A $ is a \textbf{local} ring; 
+    the elements of $ X(A) $ then correspond bijectively to 
+    local homomorphisms $ \mathscr{O}_{X,x} \to A $ for $ x \in X $ 
+    \autoref{lemma: local schemes to schemes}. We say that the point $ x \in |X| $ of the underlying 
+    space of $ X $ is \textbf{the geometric point lies over} this $ x \in X(A)$ with values in $ A $ to which it corresponds. 
+
+    More specifically, we define the \textbf{geometric points} of a scheme $ S $ to be the 
+    \textbf{points of $ X $ with values in a field $ K $}. 
+\end{definition}
+
+\begin{lemma}
+    Let $ k $ be an arbitrary field, not necessarily algebraically closed. 
+    Let $ X $ be a $ k $-scheme. Then $ X(k) \cong \{x \in X : \kappa(x) = k\} $.  
+\end{lemma}
+
+\begin{proof}
+        By \autoref{lemma: k-valued points}, a $ k $-point corresponds uniquely to 
+        a homomorphism $ \kappa(x) \to k $. Since $ X $ is a $ k $-scheme, the structure map 
+        gives a structure homomorphism $ k \to \kappa(x) $. Since $ k $ and $ \kappa(x) $ are field, 
+        the homomorphisms are injective and 
+        this proves that $ \kappa(x)=k $. The converse is simply induced from \autoref{lemma: k-valued points}. 
+\end{proof}
+
+
 
 \subsubsection{Examples of Affine Schemes}
 
+Since schemes (especially affine schemes) are the generalization of algebraic varieties, 
+most examples come from affine cases, corresponding with affine varieties. 
 
-
-\begin{example}[Affine line]
-    \cite[Example II.2.3.3, Exercise II.2.10]{hartsAG}
-    
+\begin{example}
+    \cite[Example II.2.3.1]{hartsAG} 
+    If $ k $ is a field, $ \Spec k $ is an affine scheme, where 
+    \begin{itemize}
+        \item the underlying topological space $ |\Spec k| = \{*\} $ is a singleton, 
+        \item the structure sheaf is given by $ \Gamma(\Spec k,\mathscr{O}_{\Spec k}) = k $ 
+        and $ \mathscr{O}_{\Spec k}(\varnothing) = 0 $. 
+    \end{itemize}
 \end{example}
 
-\begin{example}[Affine plane]
+
+
+\begin{example}
+    \cite[Example II.2.3.3, Exercise II.2.10]{hartsAG}
+    If $ k $ is an algebraically closed field, e.g. $ k = \mathbb{C} $, 
+    the \textbf{affine line} over $ \mathbb{C} $ is defined by 
+    $ \mathbb{A}_{\mathbb{C}}^{1} := \Spec \mathbb{C}[x] $. 
+    It has two types of points: 
+    \begin{itemize}
+        \item \textbf{generic points:} $ [(0)] $. 
+        \item \textbf{closed points:} any maximal ideal 
+        $ \mathfrak{m} \in \Spm k[x]$ corresponds to a 
+        ``realistic'' point $ \zeta \in \mathbb{C} $, 
+        i.e. $ \mathfrak{m} = (x - \zeta) $. 
+    \end{itemize}
+    
+        \begin{center}
+            \begin{tikzpicture}[scale=1]
+  % Coordinates
+  \coordinate (A) at (-4.00, 0.00);
+  \coordinate (B) at (4.00, 0.00);
+  \coordinate (C) at (0.00, 0.00);
+  \coordinate (H) at (-4.00, -0.10);
+  \coordinate (I) at (4.00, -0.10);
+  \coordinate (J) at (2,0);
+
+  % Drawing
+  \draw[very thick] (A) -- (B);
+  \node[above right] at (B) {$\mathbb{A}^1_{\mathbb{C}}$};
+  \draw[thick, dashed,blue] (H) -- (I);
+  \fill[red] (C) circle (2pt);
+  \node[above, red] at (C) {$[(x)]$};
+  \node[left, blue] at (H) {$[(0)]$};
+  \fill[red] (J) circle (2pt);
+  \node[above, red] at (J) {$ [(x - \zeta)] $};
+\end{tikzpicture}
+    \end{center}
+
+    Now we consider $ \mathbb{A}_{\mathbb{R}}^{1} $, the real affine line. 
+    It contains more points than $ \mathbb{A}_{\mathbb{C}}^{1} $: 
+    \begin{itemize}
+        \item \textbf{generic points:} $ [(0)] $. 
+        \item \textbf{closed points:} $ (x-a) $ for $ a \in \mathbb{R} $ and 
+        $ (x^{2}+cx+d) $ for $ c,d \in \mathbb{R} $, such that $ x^{2}+cx+d $ is an irreducible quadratic. 
+    \end{itemize}
+
+    More general, for an arbitrary field $ k $, there are only a unique generic point and closed points 
+    in the affine line $ \mathbb{A}^{1}_{k} $, since $ k[x] $ is a PID. 
+\end{example}
+
+\begin{example}[affine plane]
     \cite[Example II.2.3.4]{hartsAG}
     
 \end{example}
 
 \begin{example}[Affine line in characteristic $p$]
     \cite[Exercise II.2.11]{hartsAG}
-    
+    $ \Spec \mathbb{F}_{p}[x] $ consists of a unique generic point and some closed points corresponding with 
+    irreducible polynomials $ f \in \mathbb{F}_{p}[x] $. 
+\end{example}
+
+\begin{example}
+    The affine $ n $-space is defined by $ \mathbb{A}^{n}_{A} = \Spec A[x_{1}, \dots,x_{n}] $ over a ring $ A $. 
+    Consider the case $ A = \mathbb{Z} $ and $ n=1 $. The prime ideals in $ \mathbb{Z}[x] $ are 
+    \begin{itemize}
+        \item $ (0) $; 
+        \item $ (p) $, for $ p \in \mathbb{Z} $ prime; 
+        \item principal ideals of the form $ (f) $, where $ f \in \mathbb{Z}[x]$ is a polynomial 
+        irreducible over $ \mathbb{Q} $ and primitive over $ \mathbb{Z} $. 
+        \item maximal ideals of the form $ (p,f) $, where $ p \in \mathbb{Z} $ is a prime 
+        and $ f \in \mathbb{Z}[x] $ a monic polynomial whose reduction mod $ p $ is irreducible. 
+    \end{itemize}
 \end{example}
 
 Recall that a ring $ A $ is reduced if it contains no nontrivial nilpotents, i.e., 
@@ -2571,6 +2717,168 @@ a radical ideal, i.e., $ \sqrt{\mathfrak{a}} = \mathfrak{a} $.
     \end{enumerate}
 \end{example}
 
+
+\subsubsection{Local Schemes}
+
+Now we introduce the simplest examples, which is provided by the spectra of local rings, called \textbf{local schemes}. 
+``Local schemes are for the most part technical tools in the study of other, more geometric schemes; 
+ they are often used to focus attention on the local structure of an affine scheme. 
+ The extra points we have added to classical varieties
+show up even more strikingly in the following examples, where in each case
+there is only one closed point.'' \cite{EisenbudHarris} 
+
+We now explain some geometric points of view. Let $ X $ be a scheme with a point $ x $, then the stalk $ \mathscr{O}_{X,x} $ 
+is a local ring. If $ X = \Spec A $ is an affine scheme, we can obtain a natural morphism $ \Spec \mathscr{O}_{X,x} \to X $ 
+from the localization map $ A \to \mathscr{O}_{X,x} $ by \autoref{thm: locally ringed space to affine scheme}. 
+Let $ x = [\mathfrak{p}] \in \Spec A $, then the unique closed point $ [\mathfrak{p}A_{\mathfrak{p}}] $ 
+in $ \Spec \mathscr{O}_{X,x} $ will be exactly sent to $ x = [\mathfrak{p}] $. 
+Therefore, in this sense, the local scheme $ Spec \mathscr{O}_{X,x} $ can be viewed as a local neighborhood of $ x $ 
+(however, it is even not a subset of $ X $). 
+
+\begin{example}
+    \cite[p.51]{EisenbudHarris}
+    Let $ k $ be an algebraically closed field. Consider the localization $ k[x]_{(x)} $ of the polynomial 
+    ring $ k[x] $ at the maximal ideal $ (x) $. Let $ X = \Spec k[x]_{(x)} $ be an affine scheme, where 
+    \begin{itemize}
+        \item $ |X| $ has only two points: the closed points $ t_{0} $ corresponding to the maximal ideal $ (x)k[x]_{(x)} $ 
+        and the generic point (which is also an open point) corresponding to $ (0) $; 
+        \item the structure sheaf is identified by $ \Gamma(X, \mathscr{O}_{X})=k[x]_{(x)} $ and 
+        $ \Gamma(U, \mathscr{O}_{X})=\mathscr{O}_{X,[(0)]}=(k[x]_{(x)})_{(0)}=k(x) $, 
+        where $ U = \{[(0)]\} $ is the unique non-trivial open subset of $ X $. 
+    \end{itemize}
+    \begin{center}
+            \begin{tikzpicture}[scale=1]
+  % Coordinates
+  \coordinate (A) at (-4.00, 0.00);
+  \coordinate (B) at (4.00, 0.00);
+  \coordinate (C) at (0.00, 0.00);
+  \coordinate (E) at (0.00, 1.00);
+  \coordinate (F) at (-0.5, 1.00);
+  \coordinate (G) at (0.5, 1.00);
+  \coordinate (H) at (-4.00, -0.10);
+  \coordinate (I) at (4.00, -0.10);
+
+  % Drawing
+  \draw[very thick] (A) -- (B);
+  \draw[-latex, thick] (C) -- (E);
+  \draw[thick, dashed,blue] (F) -- (G);
+  \node[above right] at (B) {$\mathbb{A}^1$};
+  \node[above right] at (G) {$\operatorname{Spec}k[x]_{(x)}$};
+  \draw[thick, dashed,blue] (H) -- (I);
+  \fill[red] (C) circle (2pt);
+  \node[above, red] at (E) {$[(x)]$};
+  \node[below, red] at (C) {$[(x)]$};
+  \fill[red] (E) circle (2pt);
+  \node[left, blue] at (F) {$[(0)]$};
+  \node[left, blue] at (H) {$[(0)]$};
+\end{tikzpicture}
+    \end{center}
+
+    The localization map $ \iota:k[x] \to k[x]_{(x)} $  induces a map $ X \to \mathbb{A}^{1}_{k} $, 
+    and since $ k[x] $ is an integral domain, $ \iota $ is just an inclusion,  
+    the continuous map sends the closed point to the closed point $ [(x)] $ and 
+    sends the generic point to the generic point $ [(0)] $. 
+    So we may think of $ X $ as a subscheme of the affine line (though $ |X| $ is neither open nor closed in $ |\mathbb{A}^{1}_{k}| $ ). 
+    Let $ |X| = \{[(0)],[(x)]\} $ be a subset of $ |\mathbb{A}^{1}_{k}| $. If $ f(0) \neq 0 $, then $ (x) \in D(f) $, 
+    and $ |X| \subseteq D(f) $. Therefore, the subscheme $ X $ is ``local'' in that it is the intersection 
+    of all the open subsets of $ \mathbb{A}^{1}_{k} $ containing the point $ (x) $. 
+    In these senses, $ X $ is the germ of $ \mathbb{A}_{k}^{1} $ at the origin. 
+
+    (The statement below is based on the information about DVR, which we will discuss after this example.) 
+    Consider the field of rational functions $ k(x) $, which is the fraction field of $ k[x]_{(x)} $. 
+    Given a valuation $ v: k(x) \to \mathbb{Z} \cup \{\infty\} $ by 
+    $ v(f/g) = \operatorname{mult}_{0}(f)-\operatorname{mult}_{0}(g) $, where $ \operatorname{mult}_{0}(f) $ 
+    is the multiplicity or zeroes of $ f $. Then $ \mathcal{O}_{v} = k[x]_{(x)} $ is a DVR. 
+\end{example}
+
+\begin{lemma}
+    \label{lemma: local schemes to schemes} 
+    \cite[3.4.5]{EGA1}, \cite[\href{https://stacks.math.columbia.edu/tag/01J6}{Lemma 01J6}]{stacks} 
+    Let $ X $ be a scheme, $ (A,\mathfrak{m}) $ be a local ring. 
+    Then a morphism $ f: \Spec A \to X $ corresponds bijectively 
+    to $ (x,\varphi) $ consisting with a point $ x \in X $ and a local homomorphism $ \varphi:\mathscr{O}_{X,x} \to A $. 
+\end{lemma}
+
+\begin{proof}
+    Let $ f: \Spec A \to X $ be a morphism of schemes. 
+    Choose $ x = f(\mathfrak{m}) $, then $ A_{\mathfrak{m}}=A $. 
+    Hence the local map $f^{\sharp}_{x}: \mathscr{O}_{X,x} \to A $ 
+    gives a local homomorphism $ \varphi $. 
+    Conversely, given $ (x,\varphi) $, 
+    then there is a morphism $ \Spec A \to \Spec \mathscr{O}_{X,x} $ 
+    corresponding to $ \varphi: \mathscr{O}_{X,x} \to A $. 
+    Moreover, the localization map $ \Gamma(X,\mathscr{O}_{X}) \to \mathscr{O}_{X,x} $ 
+    gives a morphism $ \Spec \mathscr{O}_{X,x} \to X $, 
+    hence the morphism $ \Spec A \to X $ is the composition of 
+    the two morphisms 
+    $$ \Gamma(X,\mathscr{O}_{X}) \to  \mathscr{O}_{X,x} \xrightarrow{\varphi} A, \quad 
+    \text{corresponding with} \quad \Spec A \to \Spec \mathscr{O}_{X,x} \to X. $$
+\end{proof}
+
+In case we have a morphism of schemes $ f: X \to S $, and a point $ x $ mapping to a point $ s \in S $ 
+we obtain a commutative diagram 
+\begin{center}
+    \begin{tikzcd}
+        \Spec \mathscr{O}_{X,x} \arrow[r]\arrow[d] & X \arrow[d] \\
+        \Spec \mathscr{O}_{S,s} \arrow[r] & S
+    \end{tikzcd}
+\end{center}
+where the left vertical map corresponds to the local ring map $ f_{x}^{\sharp}:\mathscr{O}_{S,s} \to \mathscr{O}_{X,x} $. 
+
+\begin{lemma}
+    \cite[\href{https://stacks.math.columbia.edu/tag/01J7}{Lemma 01J7}]{stacks}
+    Let $ X $ be a scheme. Let $ x,x' \in X $ be points of $ X $. 
+    Then $ x' \leadsto x $ (i.e. $ x' $ is a generalization of $ x $) if and only if 
+    $ x' $ is in the image of the canonical morphism $f: \Spec \mathscr{O}_{X,x} \to X $.  
+\end{lemma}
+
+\begin{proof}
+    Since $ \mathscr{O}_{X,x} $ is a local ring, each point of $ \Spec \mathscr{O}_{X,x} $ 
+    is a specialization of the unique closed point $ [\mathfrak{m}] $. 
+    Let $ x' = f(x_{0}) $, for some $ x_{0} \in \Spec \mathscr{O}_{X,x} $. 
+    Then $ [\mathfrak{m}] \leadsto x_{0} $ implies that $ x = f([\mathfrak{m}]) \leadsto f(x_{0})=x' $, 
+    by \autoref{lemma: specialization preserved by continuous map}. 
+
+    Conversely, suppose that $ x' \leadsto x $. Choose an affine open neighborhood of $ U =\Spec R $ 
+    of $ x $. Then $ x' \in U $. Write $ x= [\mathfrak{p}] \in U $ and $ x' = [\mathfrak{p}'] \in U $. 
+    Then by \autoref{lemma: specialization of affine schemes}, $ x' \leadsto x  $ implies that 
+    $ \mathfrak{p}' \subseteq \mathfrak{p} $. This means that $x' = [\mathfrak{p}'] $ is in the image 
+    of the morphism $\Spec \mathscr{O}_{X,x} = \Spec R_{\mathfrak{p}} \to \Spec R = U \subseteq X$, 
+    corresponding to $ [\mathfrak{p}'R_{\mathfrak{p}}] $. 
+\end{proof}
+
+Remind that a \textbf{discrete valuation} is a function on a field $ K $, valued in $ \mathbb{Z} \cup \{\infty\} $, 
+i.e. a function $ v: K \to \mathbb{Z} \cup \{\infty\} $ such that 
+\begin{enumerate}[label = (\alph*)]
+    \item $ v(x \cdot y) = v(x) + v(y) $; 
+    \item $ v(x+y) \geq \min \{v(x),v(y)\} $; 
+    \item $ v(x) = \infty \Longleftrightarrow x = 0 $. 
+\end{enumerate}
+Define a subring $ \mathcal{O}_{v}:= \{x \in K: v(x) \geq 0\} $ of $ K $, which is called the \textbf{discrete valuation ring (DVR)} 
+associated with $ v $. Conversely, the valuation $ v: A \to \mathbb{Z} \cup \{\infty\}$ on a DVR $ A $ can be 
+extended in a unique way to a discrete valuation on the fraction field $ K = \operatorname{Frac}(A)$; 
+the associated discrete valuation ring $ \mathcal{O}_{v} $ is just $ A $. 
+
+\begin{lemma}
+    Let $ R $ be an integral domain. Then the following conditions are equivalent: 
+    \begin{enumerate}[label = (\alph*)]
+        \item $ R $ is a DVR. 
+        \item $ R $ is a PID with exactly one non-zero maximal ideal. 
+        \item $ R $ is a local ring, a Dedekind domain, and not a field. 
+    \end{enumerate}
+    Hence $ |\Spec R| = \{x_{0},x_{1}\}$, where $ x_{0} $ is the generic point and $ x_{1} $ a closed point. 
+\end{lemma}
+
+\begin{example}
+    \cite[Example II.2.3.2]{hartsAG} 
+    
+\end{example}
+
+\begin{example}
+    \cite[p.52]{EisenbudHarris} 
+\end{example}
+
+
 \subsubsection{Examples of General Schemes}
 
 
@@ -2587,9 +2895,81 @@ a radical ideal, i.e., $ \sqrt{\mathfrak{a}} = \mathfrak{a} $.
 \end{example}
 
 
-\section{From Varieties To Schemes}
 
-\subsection{Proj Construction} 
+\section{Proj Construction} 
+
+\subsection{Graded Rings}
+
+\begin{definition}
+    A $ \mathbb{Z} $\textbf{-graded ring} is a ring $ S_{\bullet} = \bigoplus_{n \in \mathbb{Z}} S_{n} $, 
+    where $ S_{n}S_{m} \subseteq S_{m+n} $. Clearly $ S_{0} $ is a subring, each $ S_{n} $ is an $ S_{0} $-module, 
+    and $ S_{\bullet} $ is an $ S_{0} $-algebra. 
+    
+    An element $ f \in S_{\bullet} $ can be uniquely written as $ f = f_{m} + \cdots +f_{0} $, 
+    where $ f_{n} \in S_{n} $. 
+    A element $ f \in S_{\bullet} $ is a \textbf{homogeneous element} if it is contained in some $ S_{n} $, 
+    and we call $ n $ the degree of $ f $, written $ \deg f =n $. 
+
+    An ideal $ \mathfrak{a} $ of $ S_{\bullet} $ is a \textbf{homogeneous ideal} if 
+    $ \mathfrak{a} = \bigoplus_{n \in \mathbb{Z}}\mathfrak{a} \cap S_{n} $, and equivalently if 
+    for any element $ f= f_{m} + \cdots +f_{0} $, each component $ f_{n} \in \mathfrak{a} $. 
+\end{definition}
+
+\begin{lemma}
+    \begin{enumerate}[label = (\alph*)]
+        \item An ideal $ \mathfrak{a} \subseteq S_{\bullet} $ is homogeneous if and only if it is 
+        generated by some homogeneous elements. 
+
+        \item The set of homogeneous ideals of a given $ \mathbb{Z} $-graded ring $ S_{\bullet} $ 
+        is closed under sum, product, intersection, and radical. 
+
+        \item A homogeneous ideal $ \mathfrak{a} \subseteq S_{\bullet} $ is prime, 
+        if
+        \begin{itemize}
+            \item $ \mathfrak{a} \neq S_{\bullet} $, 
+            \item if for any homogeneous elements $ a, b \in S_{\bullet} $, $ a,b \notin \mathfrak{a} \implies ab \in \mathfrak{a}  $.  
+        \end{itemize}
+    \end{enumerate}
+\end{lemma}
+
+\begin{proof}
+    \begin{enumerate}[label = (\alph*)]
+        \item If $ \mathfrak{a} $ is generated by some homogeneous elements $ f_{i} $, 
+        then any element $ f $ in $ \mathfrak{a} $ can be written as $ f = \sum a_{i}f_{i} $. 
+        Since for each $ a_{i} = \sum a_{ij} $, where $ a_{ij} \in S_{j} $, 
+        we have $ a_{ij} f_{i} \in \mathfrak{a}$, hence each homogeneous part of $ f $ is in $ \mathfrak{a} $. 
+        Conversely, if $ \mathfrak{a} $ is a homogeneous ideal, then $ \mathfrak{a} = \left(\bigcup(\mathfrak{a} \cap S_{n}) \right) $. 
+
+        \item If $ \mathfrak{a}_{i} $ are some homogeneous ideals, then it's easy to verify 
+        that $ \sum \mathfrak{a}_{i} $, $ \prod \mathfrak{a}_{i} $ and $ \cap \mathfrak{a}_{i} $ is homogeneous 
+        by (a). If $ \mathfrak{a} $ is a homogeneous ideal, then $ \mathfrak{a} $ 
+    \end{enumerate}
+\end{proof}
+
+\begin{lemma}
+    \begin{enumerate}[label = (\alph*)]
+        \item If $ \mathfrak{a} \subseteq  S_{\bullet} $ is a homogeneous ideal, then 
+        $ S_{\bullet} / \mathfrak{a} $ has a natural $ \mathbb{Z} $-grading, 
+        that $ (S_{\bullet} / \mathfrak{a})_{n}=(S_{n} / \mathfrak{a}) $. 
+        
+        \item If $ T $ is a multiplicative subset of $ S_{\bullet} $ of $ S_{\bullet} $ containing 
+        only homogeneous elements, then $ T^{-1}S_{\bullet} $ has a natural structure as a $ \mathbb{Z} $-graded ring. 
+        In particular, let $ f \in S_{n}$, then $ S_{f}:=(f)^{-1}S_{\bullet} $ has a natural $ \mathbb{Z} $-grading, 
+        that $ (S_{f})_{m} = \{g/f^{r}: g \in S_{rn+m}\} $. 
+    \end{enumerate}
+\end{lemma}
+
+\begin{definition}[$ \mathbb{Z}_{\geq 0} $-graded ring]
+    
+\end{definition}
+
+\begin{lemma}[finite type and noetherian]
+    
+\end{lemma}
+
+\subsection{Proj Construction}
+
+\subsubsection{$ \Proj S_{\bullet} $ As A Topological Space}
 
 \begin{definition}[Proj]
     
@@ -2599,7 +2979,29 @@ a radical ideal, i.e., $ \sqrt{\mathfrak{a}} = \mathfrak{a} $.
     \cite[Lemma II.2.4]{hartsAG}
 \end{lemma}
 
+\subsubsection{$ \Proj S_{\bullet} $ As A Locally Ringed Space}
+
 % 这里用 base sheaf 来定义 Proj A 的 structure sheaf
+We use the lemma in \cite{EGA2} to construct $ \Proj S_{\bullet} $ as a scheme. 
+
+\begin{lemma}
+    \cite[2.1.8]{EGA2}
+    Let $ \mathfrak{p} $ be a homogeneous prime ideal of the graded ring $ S_{\bullet} $. 
+    
+\end{lemma}
+
+\begin{proposition}
+    \cite[Proposition 2.1.9]{EGA2}
+\end{proposition}
+
+\begin{lemma}
+    \cite[Lemma 2.2.2]{EGA2}
+\end{lemma}
+
+\begin{proposition}
+    \cite[Proposition 2.3.6]{EGA2}
+\end{proposition}
+
 
 \begin{corollary}
     \cite[Proposition II.2.5]{hartsAG}
@@ -2621,10 +3023,102 @@ a radical ideal, i.e., $ \sqrt{\mathfrak{a}} = \mathfrak{a} $.
     \cite[Proposition II.2.6]{hartsAG}
 \end{proposition}
 
+\subsection{Veronese Subring}
+
+
 
 \section{Some Properties of Schemes}
 
 \subsection{Toplogical properties}
+
+\subsubsection{Connectedness \& Irreducibility}
+
+\begin{definition}
+    \begin{itemize}
+        \item A scheme $ X $  is \textbf{connected} if its underlying topological space is connected, 
+        i.e. $ |X| $ cannot be a union of two disjoint nonempty closed subsets. 
+        \item A scheme $ X $  is \textbf{irreducible} if its underlying topological space is irreducible, 
+        i.e. $ |X| $ cannot be a union of two  nonempty closed subsets. 
+    \end{itemize}
+\end{definition}
+
+From the definition, an irreducible scheme must be connected. 
+By \autoref{lemma: irreducible in affine scheme}, an affine scheme $ X =\Spec A $ is irreducible 
+if and only if the nilradical $ \nil(A)$ is a prime ideal (in this case $ [\nil(A)] $ is also the unique
+generic point of $ X $, as we mentioned in \autoref{prop: unique generic point}). 
+
+
+\subsubsection{Quasicompact \& Separation}
+
+Recall that a topological space is quasi-compact if each open cover of it admits a finite subcover. 
+A scheme $ X $ is called \textbf{quasi-compact} if its underlying topological space is. 
+
+\begin{lemma}
+    \label{lemma: quasi-compact}
+    \cite[Exercise 5.1.D]{vakilTheRisingSea}
+    A scheme $ X $ is quasi-compact if and only if it can be written as a finite union of 
+    affine open subschemes. 
+\end{lemma}
+
+\begin{proof}
+    If a scheme $ X $ is quasi-compact, then the open affine cover $ \{U_{i}\} $ admits 
+    a finite subcover. 
+    
+    Conversely, let $ X $ be written as $ X = \bigcup_{i=1}^{n} U_{i} $, where each $ U_{i} $ 
+    is an open affine subset of $ X $. Let $ \{V_{j}\}_{j \in J} $ be an open cover of $ X $, 
+    then $ \{U_{i} \cap V_{j}\}_{j \in J} $ is an open cover of $ U_{i} $. 
+    Since $ U_{i} $ is quasi-compact by \autoref{lemma: partition of unity}, 
+    we can choose a finite subcover $ \{U_{i} \cap V_{j}\}_{j \in J_{i}} $. 
+    Therefore, $ \{V_{j}\}_{j \in J_{1} \cup \cdots \cup J_{n}}$ is a finite subcover of $ \{V_{j}\} $. 
+\end{proof}
+
+\begin{example}
+    Each affine scheme $ \Spec A $ is quasi-compact, by \autoref{lemma: partition of unity}. 
+    Each projective space $ \mathbb{P}^{n}_{A} $ is quasi-compact, by \autoref{lemma: quasi-compact}, 
+    for any ring $ A $. 
+\end{example}
+
+\begin{proposition}
+    \cite[Exercise 3.13]{GortzWedhorn} 
+    Let $ X $ be a non-empty quasi-compact scheme. 
+    \begin{enumerate}[label = (\alph*)]
+        \item $ X $ contains a closed point. Deduce that any point $ x \in X $ has a specialization that 
+        is a closed pointy of $ X $. 
+        \item Assume that $ X $ contains exactly one closed point. Then $ X $ is a local scheme, i.e isomorphic to the 
+        spectrum of a local ring. 
+    \end{enumerate}
+\end{proposition}
+
+\begin{proof}
+    \begin{enumerate}[label = (\alph*)]
+        \item We first prove the affine case. If $ X = \Spec A $, such that $ A \neq 0 $, 
+        then there exists a maximal ideal $ \mathfrak{m} $ of $ A $, and $ [\mathfrak{m}] $ is a 
+        closed point in $ \Spec A $. 
+        
+        Now we prove the general case. Since by \autoref{lemma: quasi-compact}, 
+        a quasi-compact scheme $ X $ can be written as a union of finite union of affine open subsets 
+        $ X = \bigcup_{i=1}^{n} U_{i} $. Take a closed point $ x_{1} $ in $ U_{1} $. If $ x_{1} $ is closed 
+        in $ X $ we are done. If not, take $ x_{2}' \in \overline{\{x_{1}\}}\setminus \{x_{1}\}$. 
+        Notice that $ x_{2}' \notin U_{1} $, otherwise 
+        $x_{2}' \in \overline{\{x_{2}'\}} \cap U_{1} \subseteq\overline{\{x_{1}\}} \cap U_{1} = \{x_{1}\} $. 
+        So without loss of generality say $ x_{2}' \in U_{2} $. 
+        Now consider $ \overline{\{x_{2}'\}} \cap U_{2} $ which is a closed subset in the affine open subset $ U_{2} $. 
+        Hence $ \overline{\{x_{2}'\}} \cap U_{2} $ endowed with a locally closed affine subscheme contains a closed point 
+        $ x_{2} $, which is also a closed point in $ U_{2} $. 
+        By the induction on $ U_{i} $, we will find a closed point in $ U_{n} $, which is not contained 
+        in other $ U_{i} $, hence a closed point in $ X $. 
+
+        Now for any point $ x \in X $, the closure $ \overline{\{x\}} \subseteq X $ can be endowed with a 
+        closed subscheme structure, hence there is a closed point $ y \in \overline{ \{ x\}} $ 
+        which is also closed in $ X $. 
+        
+        \item Suppose $ x_{0} $ is the unique closed point in $ X $. Let $ U $ be the open affine neighborhood 
+        of $ x_{0} $. Then $ X \setminus U $ is closed, so if $ X \setminus U$ is nonempty then it would 
+        contain a closed point of $ X $, a contradiction. Thus $ X = U $ is affine.  
+    \end{enumerate}
+\end{proof}
+
+This proposition gives a criterion of how a scheme to be a local scheme. 
 
 
 \begin{proposition}
@@ -2645,8 +3139,17 @@ a radical ideal, i.e., $ \sqrt{\mathfrak{a}} = \mathfrak{a} $.
     If $ y \in U $, then we can reduce to the affine case. 
 \end{proof}
 
+\subsubsection{Quasi}
+
 
 \subsection{Reducedness \& Intergrality}
+
+\subsubsection{Reduced Schemes}
+
+\begin{definition}
+    A scheme $ X $ is \textbf{reduced} if for every open set $ U $, the ring $ \mathscr{O}_{X}(U) $ 
+    is reduced, i.e. has no nilpotents.   
+\end{definition}
 
 \begin{proposition}
     \cite[Exercise II.2.3]{hartsAG}
