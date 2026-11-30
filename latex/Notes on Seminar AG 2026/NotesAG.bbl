@@ -233,6 +233,42 @@
       \verb https://webusers.imj-prg.fr/~leila.schneps/grothendieckcircle/EGA/EGAII.pdf
       \endverb
     \endentry
+    \entry{EGA1new}{book}{}
+      \name{author}{2}{}{%
+        {{hash=6e1e873f9a9e10eed2c0bea7d3c8c7a8}{%
+           family={Grothendieck},
+           familyi={G\bibinitperiod},
+           given={A.},
+           giveni={A\bibinitperiod}}}%
+        {{hash=115d3f28c6400935785c32fe8dbd4872}{%
+           family={Dieudonné},
+           familyi={D\bibinitperiod},
+           given={J.\bibnamedelimi A.},
+           giveni={J\bibinitperiod\bibinitdelim A\bibinitperiod}}}%
+      }
+      \list{publisher}{1}{%
+        {Springer-Verlag, Berlin}%
+      }
+      \strng{namehash}{0a6f0c47ed0bf29d901f72feaca44e8f}
+      \strng{fullhash}{0a6f0c47ed0bf29d901f72feaca44e8f}
+      \strng{bibnamehash}{0a6f0c47ed0bf29d901f72feaca44e8f}
+      \strng{authorbibnamehash}{0a6f0c47ed0bf29d901f72feaca44e8f}
+      \strng{authornamehash}{0a6f0c47ed0bf29d901f72feaca44e8f}
+      \strng{authorfullhash}{0a6f0c47ed0bf29d901f72feaca44e8f}
+      \field{labelalpha}{EGAInew}
+      \field{sortinit}{G}
+      \field{sortinithash}{32d67eca0634bf53703493fb1090a2e8}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{isbn}{3-540-05113-9; 0-387-05113-9}
+      \field{series}{Grundlehren der mathematischen Wissenschaften [Fundamental Principles of Mathematical Sciences]}
+      \field{shorthand}{EGAInew}
+      \field{title}{Éléments de géométrie algébrique. {I}}
+      \field{volume}{166}
+      \field{year}{1971}
+      \field{pages}{ix+466}
+      \range{pages}{-1}
+    \endentry
     \entry{wikiDistribution}{misc}{}
       \name{author}{1}{}{%
         {{hash=22ce87ecbf938f6bc5403e5938971e87}{%
