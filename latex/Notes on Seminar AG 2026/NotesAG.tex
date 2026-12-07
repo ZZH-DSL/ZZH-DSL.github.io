@@ -1389,6 +1389,19 @@ on $ X $.
   since $ U $ is contained in each $ f^{-1}U' $.  
 \end{proof}
 
+\begin{corollary}
+    \label{cor: pushforward quivalence of categories if quasi-homeomorphic} 
+    Let $ f:X \to Y $ be a quasi-homeomorphism, i.e. 
+        $ U \mapsto f^{-1}(U) $ is a bijection between the set of open subsets of $ Y $ 
+    and the open sets of $ X $. Then $ f_{*}: \mathsf{Sh}(Y) \to \mathsf{Sh}(X) $ 
+    is an equivalence of categories. 
+\end{corollary}
+
+\begin{proof}
+    Any open subset $ U \subseteq X $ corresponds uniquely with an open subset $ V \subseteq Y $ 
+    by $ U = f^{-{1}}(V) $. Then $ f(U)=V \cap f(X) $. Let $ \mathscr{G} $ be a sheaf on $ Y $. 
+    We claim that $ f^{-1}\mathscr{G}(U)= \varinjlim_{U' \supseteq f(U)} \mathscr{G}(U')= \mathscr{G}(V)  $.    
+\end{proof}
 
 
 
@@ -3313,12 +3326,16 @@ Here are some basic properties of irreducible subsets.
 \end{proof}
 
 \begin{proposition}
+    \label{prop: irreducible components}
     Let $ X $ be a toplogical space. 
     \begin{enumerate}[label = (\arabic*)]
         \item The closure of an irreducible subset of $ X $ is 
         irreducible. In particular, the closure of a singleton 
         is irreducible, i.e. $ \overline{\{x\}} $ is irreducible 
         for each $ x \in X $. 
+        \item Let $ f:X \to Y $ be a continuous map, $ A $ be an irreducible subset of $ X$. 
+        Then $ f(A) $ is also irreducible in $ Y $, 
+        and $ \overline{f(A)} $ is irreducible closed in $ Y $. 
         \item Irreducible components are closed. 
         \item Each irreducible subset lies in an irreducible component. 
         \item $ X $ is the union of its irreducible components. 
@@ -3333,6 +3350,17 @@ Here are some basic properties of irreducible subsets.
         is a union of closed subsets in $ Y $, hence forcing $ Y = Y \cap Z_{i} $ 
         for some $ i $. This implies that $ Y \subseteq Z_{i} \subseteq \overline{Y} $ 
         and $ \overline{Y} = Z_{i} $ for some $ i $. 
+
+        \item Let $ A $ be an irreducible subset of $ X $ and write 
+        $ f(A) = (Y_{1}\cap f(A)) \cup (Y_{2}\cap f(A)) $, 
+        where $ Y_{1}, Y_{2} $ are closed in $ Y $. 
+        Then we have since $$ A \subseteq f^{-1}f(A) = (f^{-1}(Y_{1}) \cap f^{-1}f(A)) \cup (f^{-1}(Y_{2}) \cap f^{-1}f(A)) $$ 
+        and thus $ A \subseteq (f^{-1}(Y_{1}) \cap A) \cup (f^{-1}(Y_{2}) \cap A) $ 
+        is a union of two closed subsets of $ A $. 
+        Hence the irreducibility of $ A $ forces $ A = f^{-1}(Y_{i})\cap A $ 
+        for some $ i $, i.e. $ f(A) \subseteq Y_{i} $ and thus 
+        $ f(A) = Y_{i} \cap f(A) $. This shows that $ f(A) $ is irreducible, 
+        and $ \overline{f(A)} $ is irreducible closed in $ Y $ by (1). 
 
         \item If not, taking the closure. 
         \item Consider the $ \subseteq $-partially ordered collection of all the irreducible subsets. 
@@ -3357,11 +3385,10 @@ spectrum of an integral domain (corresponding to a prime ideal),
 and an irreducible component corresponds to a minimal prime ideal. 
 
 Before we start discussing sobriety, we first mention that 
-``sobriety is uninteresting in Hausdorff spaces.''
-\href{https://www.uvm.edu/~smillere/TProjects/DChen21f.pdf}{Zariski Topologies and Sober Topological Spaces}
+the irreducible components of a Hausdorff space are exactly the singletons. 
 
 \begin{lemma}
-    \label{lemma: irreducible componens of T2}
+    \label{lemma: irreducible components of T2}
     The irreducible components in a Hausdorff space ($ T_{2} $) $ X $ 
     are exactly the singletons. 
     In particular, there is a bijection 
@@ -3398,7 +3425,7 @@ is closed.
 \end{lemma}
 
 \begin{proof}
-    By \autoref{lemma: irreducible componens of T2}, 
+    By \autoref{lemma: irreducible components of T2}, 
     every irreducible (closed) subset of a Hausdorff space 
     is exactly a singleton, hence contains a generic point 
     (which is also a closed point). 
@@ -3436,41 +3463,201 @@ into $ k^{1} $.
 This gives us a motivation of ``soberification'' below. 
 
 \begin{lemma}
+    \label{lemma: soberification of a space}
     Let $ X $ be a toplogical space. 
-    Let $ X^{s} $ be the family of all irreducible subsets of $ X $. 
+    Let $ X^{s} $ be the family of all irreducible closed subsets of $ X $. 
     For $ U $ an open subset of $ X $, let $ U' $ 
     be the set of irreducible closed subsets that meet $ U $, 
-    i.e., $$ U' = \{Y: Y \text{ is irreducible closed subset in }X, U \cap X \neq \varnothing\}. $$ 
-    Then $ X^{s} $ is also a toplogical space. 
+    i.e., $$ U' = \{Y: Y \text{ is irreducible closed subset in }X, U \cap Y \neq \varnothing\}. $$ 
+    Then $ X^{s} $ is also a toplogical space with $ U' $ as open subsets. 
     Moreover, $ X^{s} $ is a sober space, called the \textbf{soberification} 
     of $ X $. 
 \end{lemma}
 
 \begin{proof}
-    
+    It's easy to verify $ \varnothing ' = \varnothing $ and $ X'= X^{s} $. 
+    Let $ U $ and $ V $ be open subsets in $ X $. 
+    Let $ Y $ be an irreducible closed subset in $ X $. 
+    Let $ \{U_{\alpha}\} $ be some open subsets in $ X $. 
+    If $ Y \cap \left(\bigcup U_{\alpha}\right) $ is nonempty, 
+    then there is some $ \alpha $ such that $ Y \cap U_{\alpha} $ 
+    is nonempty. Conversely, if $ Y \cap U_{\alpha} $ is nonempty, 
+    then $ Y \cap \left(\bigcup U_{\alpha}\right)  $ is also nonempty. 
+    Therefore, $ \left(\bigcup U_{\alpha}\right)'=\bigcup U_{\alpha}' $. 
+
+    If $ Y \cap U $ and $ Y \cap V $ are both nonempty. 
+    Then $ Y \cap (U \cap V) $ is nonempty, 
+    otherwise $ Y = (Y \setminus U) \cup (Y \setminus V) $ 
+    and each component is nonempty closed subset of $ Y $. 
+    Conversely, if $ Y \cap (U \cap V) $ is nonempty, 
+    then $ Y \cap U $ and $ Y \cap V $ are both nonempty. 
+    Therefore, $ (U \cap V)' = U' \cap V' $. 
+
+    Now we prove the sobriety of $ X^{s} $ in some steps. 
+    \begin{enumerate}[label = (\alph*)]
+        \item Let $ Z $ be a closed subset of $ X $. 
+        Define $$ Z':= \{Y:Y \text{ is irreducible closed subset in } Z\}, $$
+        then it's easy to see that $ Z' = X^{s} \setminus (X \setminus Z)' $ 
+        hence a closed subset in $ X^{s} $. 
+        Moreover, every closed subset in $ X^{s} $ has the form 
+        $ Z' $, and $ (Z_{1} \cup Z_{2})'=Z_{1}' \cup Z_{2}' $. 
+
+        \item The map $ Z \mapsto Z' $ from a closed subset of $ X $ 
+        to a closed subset of $ X^{s} $ is injective. 
+        Precisely, let $ Z,W $ be closed subsets of $ X $, 
+        then $ Z'=W' \implies Z=W $. 
+
+        Indeed, it suffices to prove $ Z \subseteq W $. 
+        Let $ x \in Z $. Then $ \overline{\{x\}} $ is an irreducible 
+        closed subset of $ X $ contained in $ Z $, 
+        i.e., $ \overline{\{x\}} \in Z' = W' $, by \autoref{prop: irreducible components} (1). 
+        Hence $ \overline{\{x\}} \subseteq W $ by the definition of $ W' $, 
+        and in particular $ x \in W $. 
+        By symmetry, $ W \subseteq Z $, and therefore $ Z = W $. 
+
+        \item If $ Z $ is irreducible closed subset, then 
+        $ Z \in Z' $. 
+
+        \item A closed subset $ Z \subseteq X $ is irreducible 
+        if and only if $ Z' \subseteq X^{s} $ is irreducible. 
+        
+        $ \Longrightarrow: $ Write $ Z'=Z_{1}' \cup Z_{2}'=(Z_{1} \cup Z_{2})' $ for some closed subset 
+            $ Z_{1} \subseteq Z $ and $ Z_{2} \subseteq Z $. 
+            Since $ Z $ is irreducible closed, we have $ Z \subseteq Z_{1} \cup Z_{2} $ 
+            by assumption, and hence $ Z=Z_{1} $ without loss of generality. 
+            Thus, $ Z' $ is irreducible. 
+        
+            $ \Longleftarrow: $ Write $ Z=Z_{1} \cup Z_{2} $ as a union 
+            of two closed subsets. Then we have $ Z'=Z_{1}'\cup Z_{2}' $. 
+            By the assumption, $ Z'=Z_{1}' $ , without loss of generality. 
+            Thus $ Z=Z_{1} $, by (b). This proves $ Z $ is irreducible. 
+        
+
+        \item If $ Z $ is irreducible closed subset, then $ Z $ 
+        is the unique generic point in $ Z' $. 
+
+        It suffices to prove that $ Z' \subseteq \overline{\{Z\}} $. 
+        Indeed, let $ Y \subseteq Z $ be an irreducible subset. 
+        Then for any open subset $ U $, $ U \cap Y \neq \varnothing $ 
+        implies that $ U \cap Z \neq \varnothing $. 
+        This proves that every open neighborhood $ U' $ of $ Y $ 
+        is also an open neighborhood of $ Z $, 
+        hence $ Y \in \overline{\{Z\}} $. 
+        The uniqueness is induced from that 
+        $ Z'= \overline{\{Z\}}$ and (b). 
+    \end{enumerate}
 \end{proof}
 
+The next proposition gives the explanation of ``soberification''. 
+This notation originates in \cite{EGA1new}, and we use this method to prove \autoref{cor: fully faithful of t}. 
+Hartshorne said ``Injectivity is easy. The hard part is to show it is surjective.'' 
+Indeed, there is no more information used in our proof, it's only about sober spaces, 
+and we will explain that injectivity and surjectivity are both easy from the observation on the topological spaces. 
+
 \begin{proposition}
+    \label{prop: soberification}
     \cite[Proposition 2.9.2]{EGA1new}, \cite[\href{https://stacks.math.columbia.edu/tag/0A2N}{Lemma 0A2N}]{stacks} 
     Let $ X $ be a toplogical space, $ X^{s} $ be its soberification. 
-    Then there is a canonical continuous map 
-    $$ c: X \to X^{s}, \quad x \mapsto \overline{\{x\}}, $$
-    such that $ c^{-1}( U')=U $ inducing a bijection between open subsets of $ X $ and $ X^{s} $. 
 
-    Moreover, the map $ c:X \to X^{s} $ is universal for maps of 
-    $ X $ into any sober spaces. That is, each continuous map $ f: X \to Y $ such that $ Y $ is a sober space, 
-    factors uniquely through $ f^{s}: X' \to Y $. 
-    Hence it also gives the functoriality: 
-    \begin{center}
+    \begin{enumerate}[label=(\arabic*)]
+        \item There is a canonical continuous map 
+        $$ c: X \to X^{s}, \quad x \mapsto \overline{\{x\}}, $$
+        which is a \textbf{quasi-homeomorphism}, i.e. 
+        $ U \mapsto c^{-1}(U) $ is a bijection between the set of open subsets of $ X $ 
+        and the open sets of $ X^{s} $. 
+
+        \item   The map $ c:X \to X^{s} $ is universal for maps of 
+        $ X $ into any sober spaces. That is, each continuous map $ f: X \to Y $, 
+        factors uniquely through $ f^{s}: X^{s} \to Y $, if $ Y $ is a sober space. 
+        Hence it gives a functor $ (-)^{s}: \mathsf{Top} \to \mathsf{Top} $: 
+        \begin{center}
         \begin{tikzcd}
             X \arrow[r,"f"] \arrow[d,"c"'] & Y \arrow[d,"c"]\\
         X^{s} \arrow[r,"\exists ! f^{s}"',dashed] & Y^{s}
         \end{tikzcd}
-    \end{center}
-    In particular, if $ X $ is sober, then $ X^{s} $ is homeomorphic to $ X $. 
+        \end{center}
+
+        \item In particular, if $ X $ is sober, then $ X^{s} $ is homeomorphic to $ X $. 
+        
+        \item The functor $ (-)^{s}: \mathsf{Top} \to \mathsf{Top} $ is fully faithful. 
+    \end{enumerate}
+
+
 \end{proposition}
 
 \begin{proof}
+    \begin{enumerate}[label=(\arabic*)]
+        \item We first prove the continuity of $ c $. 
+    Let $ Z $ be a closed subset of $ X $, then 
+    $ c^{-1}(Z')=\{x: \overline{\{x\}} \subseteq Z\}=Z $ is closed. 
+    Moreover, by \autoref{lemma: soberification of a space}, 
+    $ c $ induces a bijection between open (closed) sets of $ X $ 
+    and open (closed) sets of $ X^{s} $. 
+
+
+        \item Now we prove the universal property. 
+    Given a continuous map $ f:X \to Y $, where $ Y $ is sober. 
+    Notice that by \autoref{prop: irreducible components} (2), 
+    if $ Z $ is irreducible in $ X $ then $ \overline{f(Z)} $ is 
+    irreducible closed in $ Y $. 
+    Thus we can define $ f^{s}: X^{s} \to Y $ by sending the an irreducible closed subset $ Z $ 
+    to the unique generic point of $ \overline{f(Z)} $. 
+    For any point $ x \in X $, we have 
+    $ f(\overline{\{x\}}) \subseteq \overline{\{f(x)\}} $ 
+    and $ \overline{\{f(\overline{\{x\}})\}} = \overline{\{f(x)\}} $ 
+    since $ f(x) \in f(\overline{\{x\}}) $. 
+    Therefore, $ f^{s} \circ c(x) = f^{s}(\overline{\{x\}})=f(x) $. 
+
+    Now we prove the uniqueness of $ f^{s} $. 
+    Suppose there is a continuous map $ g: X^{s} \to Y $ such that 
+    $ g(\overline{\{x\}}) = g \circ c(x) =f(x) $ for any $ x \in X $. 
+    Let $ Z $ be an irreducible closed subset of $ X $. 
+    Then $ g(Z')=g(\overline{\{Z\}}) \subseteq \overline{\{g(Z)\}} $. 
+    Hence for any $ x \in Z $, we have 
+    $ f(x) = g(\overline{\{x\}})\in g(Z') \subseteq \overline{\{g(Z)\}} $. 
+    Conclude that $ \overline{f(Z)} \subseteq \overline{\{g(Z)\}} $. 
+    We claim that $ \overline{f(Z)} \supseteq \overline{\{g(Z)\}} $, 
+    and it suffices to prove that $ g(Z) \in \overline{f(Z)} $. 
+
+    Let $ V $ be an arbitrary open neighborhood of $ g(Z) $ in $ Y $. Let $ U'=g^{-1}(V) $. 
+    Then $ Z \in U' $, corresponding to an open subset $ U \subseteq X $. 
+    We claim that $ U \subseteq f^{-1}(V) $. Indeed, consider a point $ x \in U $, 
+    we have $ \overline{\{x\}} \cap U' \neq \varnothing $ hence $ \overline{\{x\}} \in U' $. 
+    Thus, $ f(x) = g(\overline{\{x\}}) \in g(U') \subseteq V $. This proves $ U \subseteq f^{-1}(V)  $. 
+    Therefore, $ Z \cap f^{-1}(V) \supseteq Z \cap U \neq \varnothing $ and 
+    $ f(Z) \cap V \neq \varnothing $. This proves $ g(Z) \in \overline{f(Z)} $. 
+
+    Since $ \overline{f(Z)} = \overline{\{g(Z)\}} $, $ g(Z) $ is the unique generic point of $ \overline{f(Z)} $, 
+    which is $ f^{s}(Z) $. Thus we prove that $ g(Z)=f^{s}(Z) $. 
+
+        \item If $ X $ is itself sober, then $ c: x \mapsto \overline{\{x\}} $ is bijection by the sobriety. 
+        For any closed subset $ Z \subseteq X $, $ c(Z)=\{\overline{\{z\}}: z \in Z\}= Z' $ 
+        since each irreducible closed subset in $ Z $ corresponds to each point in $ Z $. 
+        Hence $ c $ is a homeomorphism. 
+
+        \item The faithfulness of $ (-)^{s} $ is given by the universal property in (2). 
+        Let $ X,Y $ be two topological spaces. Let $ f: X^{s} \to Y^{s} $ be a continuous map 
+        between their soberification. Define 
+        $$ f':X \to Y, \quad x \mapsto \text{ the unique generic point of }f(\overline{\{x\}}). $$
+        Now we verify that $ f' $ is a continuous map, and $ (f')^{s}=f $ by definition. 
+        Let $ W \subseteq Y $ be a closed subset. Then by (1) there is a closed subset $ Z \subseteq X $ 
+        such that $ Z' = f^{-1}(W') $. We claim that $ (f')^{-1}(W)=Z $ is a closed subset. 
+
+        ``$ \subseteq $'': Take $ x \in (f')^{-1}(W) $. Let $ \eta_{x} $ be the unique generic point 
+        of $ f(\overline{\{x\}}) $. Then $ \eta_{x} \in W $, hence 
+        $f(\overline{\{x\}}) = \overline{\{\eta_{x}\}} \subseteq W $, 
+        which implies that $ \overline{\{x\}} \in f^{-1}(W')=Z' $. 
+        Thus we have $ x \in \overline{\{x\}} \subseteq Z $. 
+        For the converse, we have 
+        $$\begin{aligned}
+            x \in Z & \implies \overline{\{x\}} \subseteq Z \\ 
+            & \implies  \overline{\{x\}} \in Z' = f^{-1}(W')  \\
+            & \implies  f(\overline{\{x\}}) \subseteq W \\ 
+            & \implies  \eta_{x} \in  W. \\ 
+        \end{aligned}$$
+    \end{enumerate}
+
+    
     
 \end{proof}
 
@@ -3481,14 +3668,23 @@ This gives us a motivation of ``soberification'' below.
     defined by $ c: X \to X^{s} $ and $\id: c_{*}\mathscr{O}_{X} \to c_{*}\mathscr{O}_{X} $ 
     is a morphism between locally ringed spaces. 
 
-    There is a functor $ c: \mathsf{LRS} \to \mathsf{LRS} $, sending $ (X,\mathscr{O}_{X}) $ 
+    There is a functor $ (-)^{s}: \mathsf{LRS} \to \mathsf{LRS} $, sending $ (X,\mathscr{O}_{X}) $ 
     to $(X^{s},c_{*}\mathscr{O}_{X}) $, and sending a morphism $ f: X \to Y $ to a morphism 
     $ f^{s}: X^{s} \to Y^{s} $ associated with a pullback of sheaves 
-    $ c_{*}(f^{\sharp}): c_{*}\mathscr{O}_{Y} \to c_{*}f_{*}\mathscr{O}_{X}=f^{s}_{*}c_{*}\mathscr{O}_{X} $.
+    $ c_{*}(f^{\sharp}): c_{*}\mathscr{O}_{Y} \to c_{*}f_{*}\mathscr{O}_{X}=f^{s}_{*}c_{*}\mathscr{O}_{X} $. 
+
+    The functor $ (-)^{s}: \mathsf{LRS} \to \mathsf{LRS} $, sending $ (X,\mathscr{O}_{X}) $ 
+    is fully faithful. 
 \end{lemma}
 
 \begin{proof}
-    Trivial. 
+    We only need to prove that $ (-)^{s} $ is a fully faithful functor on the category of locally ringed spaces. 
+    Given a morphism $ f: (X^{s},c_{*}\mathscr{O}_{X}) \to (Y,c_{*}\mathscr{O}_{Y}) $. 
+    Let $ f':X \to Y $ be the continuous map defined in the proof of \autoref{prop: soberification}. 
+    Then $ (f')^{s}=f $, and $ f_{*}c_{*}\mathscr{O}_{X}=(f')^{s}c_{*}\mathscr{O}_{X}=c_{*}(f'_{*} \mathscr{O}_{X}) $. 
+    Since $ c $ is a quasi-homeomorphism, $ c_{*} $ is fully faithful by \autoref{cor: pushforward quivalence of categories if quasi-homeomorphic}. 
+    Hence the pullback of structure sheaves $ f^{\sharp}: c_{*}\mathscr{O}_{Y} \to c_{*}(f'_{*} \mathscr{O}_{X}) $ 
+    is obtained from a morphism $ f'^{\sharp}: \mathscr{O}_{Y} \to f'_{*}\mathscr{O}_{X} $. 
 \end{proof}
 
 \subsection{Functor From Varieties To Schemes}
@@ -3509,7 +3705,8 @@ This will simplify our proof of the lemma below.
 \end{lemma}
 
 
-\begin{lemma}
+\begin{corollary}
+    \label{cor: fully faithful of t}
     \cite[Exercise II.2.15]{hartsAG}
     Let $ k $ be an algebraically closed field. 
     There is a functor $ t: \mathsf{Var}_{k} \to \mathsf{Sch}_{k} $, 
@@ -3523,7 +3720,7 @@ This will simplify our proof of the lemma below.
     \quad f \mapsto f^{c}$$
     is an isomorphism. 
     \end{enumerate}
-\end{lemma}
+\end{corollary}
 
 So combine all the lemmas above, we obtain the following proposition. 
 
