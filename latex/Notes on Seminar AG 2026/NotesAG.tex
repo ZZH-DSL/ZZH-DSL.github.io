@@ -249,6 +249,7 @@ via "glueing together".
 \end{definition}
 
 \begin{lemma}
+    \label{lemma: sheaf over disjoint open sets}
     Let $ \mathscr{F} $ be a sheaf on a topological space $ X $. 
     If $ U $ and $ V $ are disjoint open subsets of $ X $, 
     then $ \mathscr{F}(U \amalg V) \cong \mathscr{F}(U) \times \mathscr{F}(V) $. 
@@ -1916,6 +1917,21 @@ $ \Spec A_{f} $, the spectrum of the localization of $ A $ at $ f $.
     This is because $\mathrm{Spec}\,A_{f}=\{\mathfrak{p}A_{f}: f \notin \mathfrak{p} \}$. 
 \end{proof}
 
+The next corollary provides a geometric interpretation of nilpotents: 
+the functions vanishing at every point, but maybe nonzero. 
+
+\begin{corollary}
+    \label{cor: nilpotents and open sets}
+    \cite[Exercise II.2.18 (a)]{hartsAG}
+    Let $ A $ be a ring, $ X = \Spec A $, and $ f \in A $. 
+    Then $ f \in \nil A $ if and only if $ D(f) = \varnothing $. 
+\end{corollary}
+
+\begin{proof}
+    This is induced from that $ V(\mathfrak{a}) = \Spec A $ if and only if 
+    $ \sqrt{\mathfrak{a}} = \nil(A) $. 
+\end{proof}
+
 
 \subsubsection{$ \Spec A $ as a locally ringed space}
 
@@ -2184,6 +2200,7 @@ Let $ (X, \mathscr{O}_{X}) $ be a locally ringed space.
 Now we describe the morphism $ X \to \Spec A $. 
 
 \begin{lemma}
+    \label{lemma: support of global section}
     \cite[\href{https://stacks.math.columbia.edu/tag/01HZ}{Lemma 01HZ}]{stacks}
     Let $(X,\mathscr{O}_{X})$ be a locally ringed space, 
     $s \in \Gamma(X,\mathscr{O}_{X})$ a global section, 
@@ -3549,10 +3566,6 @@ This gives us a motivation of ``soberification'' below.
 \end{proof}
 
 The next proposition gives the explanation of ``soberification''. 
-This notation originates in \cite{EGA1new}, and we use this method to prove \autoref{cor: fully faithful of t}. 
-Hartshorne said ``Injectivity is easy. The hard part is to show it is surjective.'' 
-Indeed, there is no more information used in our proof, it's only about sober spaces, 
-and we will explain that injectivity and surjectivity are both easy from the observation on the topological spaces. 
 
 \begin{proposition}
     \label{prop: soberification}
@@ -3579,7 +3592,7 @@ and we will explain that injectivity and surjectivity are both easy from the obs
 
         \item In particular, if $ X $ is sober, then $ X^{s} $ is homeomorphic to $ X $. 
         
-        \item The functor $ (-)^{s}: \mathsf{Top} \to \mathsf{Top} $ is fully faithful. 
+        \item The functor $ (-)^{s}: \mathsf{Top} \to \mathsf{Top} $ is faithful. 
     \end{enumerate}
 
 
@@ -3636,25 +3649,6 @@ and we will explain that injectivity and surjectivity are both easy from the obs
         Hence $ c $ is a homeomorphism. 
 
         \item The faithfulness of $ (-)^{s} $ is given by the universal property in (2). 
-        Let $ X,Y $ be two topological spaces. Let $ f: X^{s} \to Y^{s} $ be a continuous map 
-        between their soberification. Define 
-        $$ f':X \to Y, \quad x \mapsto \text{ the unique generic point of }f(\overline{\{x\}}). $$
-        Now we verify that $ f' $ is a continuous map, and $ (f')^{s}=f $ by definition. 
-        Let $ W \subseteq Y $ be a closed subset. Then by (1) there is a closed subset $ Z \subseteq X $ 
-        such that $ Z' = f^{-1}(W') $. We claim that $ (f')^{-1}(W)=Z $ is a closed subset. 
-
-        ``$ \subseteq $'': Take $ x \in (f')^{-1}(W) $. Let $ \eta_{x} $ be the unique generic point 
-        of $ f(\overline{\{x\}}) $. Then $ \eta_{x} \in W $, hence 
-        $f(\overline{\{x\}}) = \overline{\{\eta_{x}\}} \subseteq W $, 
-        which implies that $ \overline{\{x\}} \in f^{-1}(W')=Z' $. 
-        Thus we have $ x \in \overline{\{x\}} \subseteq Z $. 
-        For the converse, we have 
-        $$\begin{aligned}
-            x \in Z & \implies \overline{\{x\}} \subseteq Z \\ 
-            & \implies  \overline{\{x\}} \in Z' = f^{-1}(W')  \\
-            & \implies  f(\overline{\{x\}}) \subseteq W \\ 
-            & \implies  \eta_{x} \in  W. \\ 
-        \end{aligned}$$
     \end{enumerate}
 
     
@@ -3673,18 +3667,13 @@ and we will explain that injectivity and surjectivity are both easy from the obs
     $ f^{s}: X^{s} \to Y^{s} $ associated with a pullback of sheaves 
     $ c_{*}(f^{\sharp}): c_{*}\mathscr{O}_{Y} \to c_{*}f_{*}\mathscr{O}_{X}=f^{s}_{*}c_{*}\mathscr{O}_{X} $. 
 
-    The functor $ (-)^{s}: \mathsf{LRS} \to \mathsf{LRS} $, sending $ (X,\mathscr{O}_{X}) $ 
-    is fully faithful. 
+    The functor $ (-)^{s}: \mathsf{LRS} \to \mathsf{LRS} $,  
+    is faithful. 
 \end{lemma}
 
 \begin{proof}
-    We only need to prove that $ (-)^{s} $ is a fully faithful functor on the category of locally ringed spaces. 
-    Given a morphism $ f: (X^{s},c_{*}\mathscr{O}_{X}) \to (Y,c_{*}\mathscr{O}_{Y}) $. 
-    Let $ f':X \to Y $ be the continuous map defined in the proof of \autoref{prop: soberification}. 
-    Then $ (f')^{s}=f $, and $ f_{*}c_{*}\mathscr{O}_{X}=(f')^{s}c_{*}\mathscr{O}_{X}=c_{*}(f'_{*} \mathscr{O}_{X}) $. 
-    Since $ c $ is a quasi-homeomorphism, $ c_{*} $ is fully faithful by \autoref{cor: pushforward quivalence of categories if quasi-homeomorphic}. 
-    Hence the pullback of structure sheaves $ f^{\sharp}: c_{*}\mathscr{O}_{Y} \to c_{*}(f'_{*} \mathscr{O}_{X}) $ 
-    is obtained from a morphism $ f'^{\sharp}: \mathscr{O}_{Y} \to f'_{*}\mathscr{O}_{X} $. 
+    By \autoref{cor: pushforward quivalence of categories if quasi-homeomorphic}, 
+    $ c_{*} $ is equivalence of categories, and hence $ (-)^{s} $ is still faithful. 
 \end{proof}
 
 \subsection{Functor From Varieties To Schemes}
@@ -3705,7 +3694,7 @@ This will simplify our proof of the lemma below.
 \end{lemma}
 
 
-\begin{corollary}
+\begin{lemma}
     \label{cor: fully faithful of t}
     \cite[Exercise II.2.15]{hartsAG}
     Let $ k $ be an algebraically closed field. 
@@ -3720,7 +3709,7 @@ This will simplify our proof of the lemma below.
     \quad f \mapsto f^{c}$$
     is an isomorphism. 
     \end{enumerate}
-\end{corollary}
+\end{lemma}
 
 So combine all the lemmas above, we obtain the following proposition. 
 
@@ -3755,12 +3744,11 @@ We will discuss the image of this functor later.
 \subsubsection{Connectedness \& Irreducibility}
 
 \begin{definition}
-    \begin{itemize}
-        \item A scheme $ X $  is \textbf{connected} if its underlying topological space is connected, 
+    A scheme $ X $  is \textbf{connected} if its underlying topological space is connected, 
         i.e. $ |X| $ cannot be a union of two disjoint nonempty closed subsets. 
-        \item A scheme $ X $  is \textbf{irreducible} if its underlying topological space is irreducible, 
+        
+    A scheme $ X $  is \textbf{irreducible} if its underlying topological space is irreducible, 
         i.e. $ |X| $ cannot be a union of two  nonempty closed subsets. 
-    \end{itemize}
 \end{definition}
 
 From the definition, an irreducible scheme must be connected. 
@@ -3768,6 +3756,165 @@ By \autoref{lemma: irreducible in affine scheme}, an affine scheme $ X =\Spec A 
 if and only if the nilradical $ \nil(A)$ is a prime ideal (in this case $ [\nil(A)] $ is also the unique
 generic point of $ X $, as we mentioned in \autoref{prop: unique generic point}). 
 
+Let $ A $ be a ring. Recall an \textbf{idempotent} $ e \in A $ 
+is an element such that $ e^{2}=e $. 
+Let $ e_{1},\dots,e_{n} $ be some nonzero idempotents, 
+we say $ e_{1},\dots,e_{n} $ are \textbf{orthogonal idempotents} 
+if $ e_{i}e_{j}=0 $ for $ i \neq j $. 
+If $ e $ is an idempotent and $ e \neq 0,1 $, then 
+$ e,1-e $ are orthogonal idempotents. 
+
+We give a classical example that why we call them ``orthogonal''. 
+Let $ (\Omega,\Sigma,\mu) $ be a measure space, let $ \mathcal{L}(\Omega) $ 
+be the real-valued $ \mu $-measurable functions on $ \Omega $. 
+It's easy to verify that $ \mathcal{L}(\Omega) $ is a commutative ring (moreover an $ \mathbb{R} $-algebra) 
+with the constant function $ \chi_{\Omega} $ as the identity. 
+Then for any measurable set $ A \in \Sigma $, the characteristic function 
+$ \chi_{A} $ is an idempotent. 
+For any two sets $ A $ and $ B $, $ \chi_{A} $ and $ \chi_{B} $ 
+are orthogonal if and only if $ A \cap B = \varnothing $. 
+Moreover, if $ \Omega = A \amalg B $ be a disjoint union, 
+then $ \chi_{B} = 1 - \chi_{A} $, and in this case 
+$ \chi_{A},\chi_{B} $ are both contained in $ C(\Omega) $, 
+i.e. $ \mathbb{R} $-algebra of real-valued continuous functions 
+as a subalgebra of $ \mathcal{L}(\Omega) $. 
+
+\begin{proposition}
+    \label{prop: disconnected and idempotents}
+    \cite[Exercise 10.5.L]{vakilTheRisingSea} 
+    A scheme $X$ is disconnected if and only if there exists a global section $e \in \Gamma(X,\mathscr{O}_{X})$ 
+    that is an idempotent distinct from $0$ and $1$. 
+\end{proposition}
+
+\begin{proof}
+    Write $ X = U \amalg V $, where $ U $ and $ V $ are distinct open subsets. 
+    Then by \autoref{lemma: sheaf over disjoint open sets}, 
+    we have $ \Gamma(X,\mathscr{O}_{X}) = \mathscr{O}_{X}(U) \times \mathscr{O}_{X}(V) $. 
+    Let $ \chi_{U}:= (1_{U},0) $ be the global section, which is defined by 
+    $$ \chi_{U,x} = \begin{cases}
+        1, & x \in U; \\
+        0, & x \in V.
+    \end{cases} $$ 
+    And on each stalk $ \mathscr{O}_{X,x} $ we have $ \chi_{U,x}^{2} = \chi_{U,x} $ for each $ x \in X $, 
+    hence $ \chi_{U}^{2}=\chi_{U} $ and $ \chi_{U} $ is an idempotent. 
+
+    Conversely, if there is a global section $ e \in \Gamma(X,\mathscr{O}_{X}) $ which is an idempotent. 
+    Then we can define 
+    $$ D'(e):= \{x \in X: e_{x} \notin \mathfrak{m}_{X,x} \subseteq \mathscr{O}_{X,x}\} 
+    = \{x \in X: e_{x} \neq 0 \text{ in } \kappa(x)\}$$ be the support of $ e $. 
+    By \autoref{lemma: support of global section}, $ D'(e) $ and $ D'(1-e) $ are nonempty open subsets, 
+    since $ e,1-e $ are nonzero. 
+    Claim that $ X = D'(e) \amalg D'(1-e) $. Indeed, suppose there is a point $ x \in X $ 
+    such that $ x \in D'(e) \cap D'(1-e) $, then $ e_{x} $ and $ 1-e_{x} $ are nonzero in the residue field $ \kappa(x) $. 
+    However, since $ e $ is an idempotent, $e_{x}(1-e_{x}) = (e(1-e))_{x} = 0 $ in $ \kappa(x) $, 
+    which implies that $ e_{x} = 0 $ or $ 1-e_{x}=0 $, a contradiction. 
+\end{proof}
+
+\begin{proposition}
+    \label{prop: disconnected in affine scheme}
+    \cite[Exercise II.2.19]{hartsAG}
+    Let $A$ be a ring. Then the following conditions are equivalent: 
+    \begin{enumerate}[label = (\roman*)]
+        \item $\operatorname{Spec}A$ is disconnected; 
+        \item there exist nonzero orthogonal idempotents elements $e_{1},e_{2} \in A$; 
+        \item $A$ is isomorphic to a direct product $A_{1} \times A_{2}$ of two nonzero rings. 
+    \end{enumerate}
+\end{proposition}
+
+\begin{proof}
+    The equivalence of (i) and (ii) is induced from \autoref{prop: disconnected and idempotents}. 
+    \begin{itemize}
+        \item (ii) $ \implies $ (iii): 
+            Let $ A_{i} = Ae_{i} $ be the ideal generated by $ e_{i} $ for $ i=1,2 $. 
+            Then $ A_{i} $ is a subring, since for any $ a \in A $, $ (ae_{i})e_{i}=ae_{i}^{2}=ae_{i} $ 
+            and $ e_{i} $ is the identity in $ A_{i} $. We define the homomorphism 
+            $$ \Phi: A \to A_{1} \times A_{2}, \quad a \mapsto (ae_{1},ae_{2}). $$ 
+            It is injective, since if $ ae_{1},ae_{2}=0 $ then $ a = a(e_{1}+e_{2})=0 $. 
+            It is surjective, since for any $ a,b \in A $, $ \Phi(ae_{1}+be_{2}) = (ae_{1},be_{2}) $. 
+        \item (iii) $ \implies $ (ii): 
+            Let $ e_{i}' $ be the identity in $ A_{i} $. It's easy to verify that 
+            $e_{1} = (e_{1}',0) $ and $ e_{2} = (0,e_{2'}) $ are orthogonal idempotents in $ A $. 
+    \end{itemize}
+\end{proof}
+
+Indeed, for an affine scheme, the both open and closed subset is in correspondence with a unique 
+idempotent. 
+
+\begin{proposition}
+    \cite[\href{https://stacks.math.columbia.edu/tag/00EE}{Lemma 00EE}]{stacks}
+    Let $A$ be a ring. For each $U \subseteq \operatorname{Spec}A$ which is open and closed, 
+    there exists a unique idempotent $e \in A$ such that $U=D(e)$. 
+    This induces a 1-1 correspondence between open and closed subsets 
+    $U \subseteq \operatorname{Spec}A$ and idempotents $e \in A$. 
+\end{proposition}
+
+\begin{proof}
+    Let $ U \subseteq \Spec A $ be a both open and closed subset. 
+    Since $ \Spec A $ is quasi-compact by \autoref{lemma: partition of unity}, we can write $ U = \bigcup_{i=1}^{n} D(f_{i}) $ and 
+    $ \Spec A \setminus U = \bigcup_{j=1}^{m} D(g_{j}) $ for some $ f_{1},\dots,f_{n},g_{1},\dots,g_{m} \in A $. 
+    Then by \autoref{cor: nilpotents and open sets}, we have $ f_{i}g_{j} \in \nil A $ for each $ i,j $. 
+    Let $ \mathfrak{a} = (f_{1}, \dots,f_{n}) $ and $ \mathfrak{b} = (g_{1},\dots,g_{m}) $, 
+    then $ V(\mathfrak{b}) = U $ and $ V(\mathfrak{a}) = \Spec A \setminus U $. 
+    From the nilpotents discussed above we have $ \mathfrak{ab}^{N} = (0) $ 
+    for a sufficiently large $ N $. 
+    From $ \Spec A = V(\mathfrak{a}) \amalg V(\mathfrak{b}) $ we have $ \mathfrak{a}+\mathfrak{b} = A $, 
+    hence there is an $ x \in \mathfrak{a} $ and $ y \in \mathfrak{b} $ such that $ x+y=1 $. 
+    Notice that $ 1 = (x+y)^{2N} \in \mathfrak{a}^{N} +\mathfrak{b}^{N} $. Thus there is an $ e \in \mathfrak{a}^{N} $ 
+    such that $ 1-e \in \mathfrak{b}^{N} $. Hence $ e(1-e) \in \mathfrak{ab}^{N}=(0) $, 
+    and $ e $ is an idempotent. 
+    Since $ e \in \mathfrak{a}^{N} \subseteq \mathfrak{a} $, 
+    $ D(e) \subseteq \Spec A \setminus V(\mathfrak{a}) =  U $. 
+    And we also have $ D(1-e) \subseteq \Spec A \setminus U $. Therefore $ D(e)=U $, 
+    for $ D(e) \amalg D(1-e)= \Spec A $. 
+
+    Now we prove the uniqueness. Let $ D(e_{1}) = D(e_{2}) $ for some distinct idempotents $ e_{1},e_{2} \in A $. 
+    We have to show that there exists a prime ideal $ \mathfrak{p} $ separates $ e $ and $ e' $. 
+    Let $ e_{i}'=1-e_{i} $. 
+    Since $$ 0 \neq e_{1} - e_{2} = e_{1}(e_{2}+e_{2'}) - e_{2}(e_{1}+e_{1}')=e_{1} e_{2}'-e_{2}e_{1}', $$
+    one of the term on the right side is nonzero, we assume that $ e_{1} e_{2}' \neq 0 $. 
+    Since $ e_{1} e_{2}' $ is a nonzero idempotent, hence not a nilpotent. 
+    Therefore, $ D(e_{1}e_{2}')\neq \varnothing $ by \ref{cor: nilpotents and open sets}, 
+    there is a prime ideal $ \mathfrak{p} $, such that $ e_{1}e_{2}' \notin \mathfrak{p} $, 
+    thus $ e_{1},e_{2}' \notin \mathfrak{p} $. 
+    Notice that $ 0 = (e_{1}e_{2'})(e_{2}e_{1'}) \in \mathfrak{p} $, hence $ e_{2}e_{1}' \in \mathfrak{p} $ 
+    and we can assume that $ e_{2} \in \mathfrak{p}$. Therefore, $ \mathfrak{p} $ separates $ e_{1} $ 
+    and $ e_{2} $, a contradiction. 
+\end{proof}
+
+\begin{proposition}
+    \label{prop: irreducibility of schemes}
+    \cite[\href{https://stacks.math.columbia.edu/tag/01OM}{Lemma 01OM}]{stacks-project}
+    Let $ X $ be a scheme. The following are equivalent. 
+    \begin{enumerate}[label = (\arabic*)]
+        \item The scheme $ X $ is irreducible. 
+        \item There exists an affine open covering $ X = \bigcup_{i \in I} U_{i} $ such that 
+        $ U_{i} $ is irreducible for all $ i \in I $, and $ U_{i} \cap U_{j} \neq \varnothing $ 
+        for $ i,j \in I $. 
+        \item The scheme $ X $ is nonempty and every nonempty affine open $ U \subseteq X $ is irreducible. 
+    \end{enumerate}
+\end{proposition}
+
+\begin{proof}
+    \begin{itemize}
+        \item $ (1) \implies (2), (3): $ 
+            By \autoref{prop: unique generic point}, there is a generic point $ \eta $ of $ X $. 
+            Hence $ \eta $ is in every open affine subscheme $ U $. The irreducibility of $ U $ 
+            is induced from the irreducibility of $ X $. 
+
+        \item $ (2) \implies (1): $ 
+            Suppose $ X = Z_{1} \cup Z_{2} $ be a union of two closed subsets. For every $ i \in I $, 
+            we see that either $ U_{i} \subseteq Z_{1} $ or $ U_{i} \subseteq Z_{2} $, 
+            since $ U_{i} $ is irreducible. Pick some $ i \in I $ and assume $ U_{i} \subseteq Z_{1} $. 
+            For any $ j \in I $ the open subset $ U_{i} \cap U_{j} $ is dense in $ U_{j} $ 
+            and contained in the closed subset $ Z_{1} \cap U_{j} $. 
+            We conclude that $ U_{j} \subseteq Z_{1} $. Thus $ X = Z_{1} $.   
+
+        \item $ (3) \implies (2): $ 
+            Suppose that $ U_{i} \cap U_{j} = \varnothing $, 
+            then $ U_{i} \amalg U_{j} $ is also affine, by \autoref{prop: disconnected in affine scheme}. 
+            Hence by the assumption of (3), $ U_{i} \amalg U_{j} $ is irreducible, a contradiction. 
+    \end{itemize}
+\end{proof}
 
 \subsubsection{Quasicompact \& Separation}
 
@@ -3860,7 +4007,7 @@ This proposition gives a criterion of how a scheme to be a local scheme.
     If $ y \in U $, then we can reduce to the affine case. 
 \end{proof}
 
-\subsubsection{Quasi}
+\subsubsection{Quasi-separtedness}
 
 
 \subsection{Reducedness \& Intergrality}
@@ -3872,8 +4019,33 @@ This proposition gives a criterion of how a scheme to be a local scheme.
     is reduced, i.e. has no nilpotents.   
 \end{definition}
 
+\begin{lemma}
+    \cite[Exercise II.2.3 (a)]{hartsAG}
+    Scheme $ X $ is reduced if and only if for every $ x \in X $, the local ring $ \mathscr{O}_{X,x} $ 
+    is reduced. 
+\end{lemma}
+
+\begin{proof}
+    Suppose $ X $ is reduced. For any point $ x \in X $, suppose that there is a section $ f \in \mathscr{O}_{X}(U) $, 
+    where $ U $ is an open neighborhood of $ x $, such that $ f^{n}_{x}=0 $. 
+    Then there must be some open neighborhood $ V $ of $ x $ such that $(f\mid_{V})^{n}= f^{n}\mid_{V}=0 $, 
+    and hence $ f\mid_{V}=0 $. Therefore, $ f_{x}=0 $. This proves the local ring $ \mathscr{O}_{X,x} $ is reduced. 
+
+    Conversely, suppose that there is an open subset $ U \subseteq X $ and a section $ f \in \mathscr{O}_{X}(U) $, 
+    such that $ f^{n}=0 $. Then for any point $ x \in U $ we have $ (f^{n})_{x} = (f_{x})^{n}= 0 $, 
+    which implies $ f_{x}=0 $ in each stalk $ x $. This proves that $ f=0 $ in $ \mathscr{O}_{X}(U) $. 
+\end{proof}
+
 \begin{proposition}
-    \cite[Exercise II.2.3]{hartsAG}
+    \label{prop: associated reduced scheme}
+    \cite[Exercise II.2.3 (b),(c)]{hartsAG}
+    Let $ X $ be a scheme. Let $ (\mathscr{O}_{X})_{\operatorname{red}} $ be the sheafification of the 
+    presheaf $ U \mapsto \mathscr{O}_{X}(U)_{\operatorname{red}}:= \mathscr{O}_{X}(U)/\nil (\mathscr{O}_{X}(U)) $. 
+    Then $ (X, (\mathscr{O}_{X})_{\operatorname{red}}) $ is a scheme, which is called the \textbf{reduced scheme 
+    associated to} $ X $, and denote it by $ X_{\operatorname{red}} $. 
+    There is a morphism $ X_{\operatorname{red}} \to X $ with a universal property: 
+    if $ Y $ is a reduced scheme, given a morphism $f: Y \to X $, then there is a unique morphism 
+    $ g: Y \to X_{\operatorname{red}} $ such that $ f $ is the composition of $ g $ and $ X_{\operatorname{red}}\to X $.  
 \end{proposition}
 
 \subsection{Noetherian Schemes}
